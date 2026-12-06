@@ -38,7 +38,7 @@ function Comparison({ id }: { id?: number }) {
 
   return (
           <div
-            style={{ aspectRatio: id ? '3 / 4' : '16 / 10' }}
+            style={{ aspectRatio: id ? '1 / 1' : '16 / 10' }}
             ref={containerRef}
             onPointerDown={onPointerDown}
             onPointerMove={onPointerMove}
@@ -48,7 +48,7 @@ function Comparison({ id }: { id?: number }) {
           >
             {/* After (base layer) */}
             <Image
-              src={id ? `/before-after/${id}-sonrasi.webp` : "/before-after/sonrasi.PNG"}
+              src={id ? `/before-after/${id}-studio-sonrasi.webp` : "/before-after/sonrasi.PNG"}
               alt="Yenileme sonrası tazelenmiş koltuk"
               fill
               sizes="(max-width: 1024px) 100vw, 896px"
@@ -64,7 +64,7 @@ function Comparison({ id }: { id?: number }) {
               style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}
             >
               <Image
-src={id ? `/before-after/${id}-oncesi.webp` : "/before-after/oncesi.PNG"}
+src={id ? `/before-after/${id}-studio-oncesi.webp` : "/before-after/oncesi.PNG"}
                 alt="Yenileme öncesi eskimiş koltuk"
                 fill
                 sizes="(max-width: 1024px) 100vw, 896px"
