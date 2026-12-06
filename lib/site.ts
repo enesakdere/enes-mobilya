@@ -173,13 +173,6 @@ export type Deal = {
     price: 59999,
     image: '/deals/B1BEE287-4056-4573-9AB3-722B4A34B86F.png',
   },
-{
-  id: '3x3-kose-takimi',
-  name: '3x3 Köşe Takımı',
-  description: '3 x 3 metre modern ve şık köşe takımı.',
-  price: 45000,
-image: '/deals/4D1C8595-05CC-4E6F-B478-80C3F30570E7.png',
-},
 ]
 
 export const services = [
