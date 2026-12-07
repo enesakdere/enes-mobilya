@@ -1,8 +1,12 @@
+'use client'
+
+import { useState } from 'react'
 import Image from 'next/image'
 import { MessageCircle } from 'lucide-react'
 import { formatPrice, site, type Deal } from '@/lib/site'
 
 export function DealCard({ deal }: { deal: Deal }) {
+  const [photo, setPhoto] = useState(0)
   const message = `Merhaba, "${deal.name}" (${formatPrice(
     deal.price,
   )}) fırsat ürünü hakkında bilgi almak istiyorum.`
@@ -14,7 +18,7 @@ export function DealCard({ deal }: { deal: Deal }) {
     <article className="group flex flex-col overflow-hidden rounded-xl border border-border bg-card">
       <div className="relative aspect-[4/3] overflow-hidden bg-secondary">
         <Image
-          src={deal.image || '/placeholder.svg'}
+          src={deal.gallery?.[photo] || deal.image || '/placeholder.svg'}
           alt={deal.name}
           fill
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
@@ -36,6 +40,17 @@ export function DealCard({ deal }: { deal: Deal }) {
         )}
       </div>
 
+      {deal.gallery && (
+        <div className="flex gap-2 px-5 pt-3">
+          {deal.gallery.map((src, index) => (
+            <button key={src} type="button" onClick={() => setPhoto(index)}
+              aria-label={`${deal.name}, fotoğraf ${index + 1}`} aria-pressed={photo === index}
+              className="relative h-12 w-12 overflow-hidden rounded border-2 border-transparent aria-pressed:border-gold">
+              <Image src={src} alt="" fill sizes="48px" className="object-cover" />
+            </button>
+          ))}
+        </div>
+      )}
       <div className="flex flex-1 flex-col p-5">
         <h3 className="font-serif text-lg font-semibold text-card-foreground">
           {deal.name}
