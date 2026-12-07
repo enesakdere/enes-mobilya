@@ -16,7 +16,21 @@ export default function HomePage() {
       <SiteHeader />
       <main className="[&>section+section]:border-t-2 [&>section+section]:border-t-gold/70">
         <HeroSection />
-<BeforeAfterSection />
+        <section aria-label="Enes Mobilya’da neler yapıyoruz?" className="border-y border-[#997b44] bg-[#191714] text-[#faf6ef]">
+          <dl className="mx-auto grid max-w-6xl gap-4 px-6 py-5 sm:grid-cols-3 sm:gap-6 sm:py-7">
+            {[
+              ['Koltuk döşeme', 'Koltuk, berjer ve sandalyelerin kumaşını değiştiriyor, çöken süngerleri yeniliyoruz.'],
+              ['Köşe takımına dönüşüm', 'Çekyat ve üçlü koltukları odanızın ölçüsüne uygun köşe takımına dönüştürüyoruz.'],
+              ['Özel ölçü imalat', 'Eviniz veya balkonunuz için sandıklı sedir ve köşe takımı üretiyoruz.'],
+            ].map(([title, description]) => (
+              <div key={title} className="border-l border-[#a88a50] pl-4">
+                <dt className="font-serif text-lg font-semibold text-[#e7c789]">{title}</dt>
+                <dd className="mt-1 text-sm leading-relaxed">{description}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+        <BeforeAfterSection />
         <section id="yorumlar" aria-labelledby="yorum-baslik" className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
           <h2 id="yorum-baslik" className="text-center font-serif text-3xl font-bold">Müşterilerimiz ne diyor?</h2>
           <div className="mt-8 flex snap-x gap-4 overflow-x-auto pb-3 md:grid md:grid-cols-3">
