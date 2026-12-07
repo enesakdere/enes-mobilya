@@ -168,7 +168,7 @@ export type Deal = {
   export const deals: Deal[] = [
   {
     id: 'krem-gri-koltuk-takimi',
-    name: 'Krem ve Gri Koltuk Takımı',
+    name: 'Ares Koltuk Takımı',
     description: 'İki krem kanepe ve iki gri berjerden oluşan dört parçalı takım.',
     oldPrice: 110000,
     price: 85000,
