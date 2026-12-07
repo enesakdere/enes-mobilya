@@ -47,7 +47,9 @@ export function HeroSection() {
     <section id="ana-sayfa" aria-labelledby="hero-title" className="relative isolate scroll-mt-16 overflow-hidden bg-[#201b18] text-center">
       {sets.map((product, index) => {
         if (index !== active && index !== next && !ready.includes(product.id)) return null
-        const frame = heroFrames[product.id]\n        const stripHeight = frame.bottom - frame.top\n        const previous = (active + sets.length - 1) % sets.length
+        const frame = heroFrames[product.id]
+        const stripHeight = frame.bottom - frame.top
+        const previous = (active + sets.length - 1) % sets.length
         const position = index === active ? 'translate-x-0 opacity-100' :
           index === previous ? '-translate-x-[5%] opacity-0' : 'translate-x-[5%] opacity-0'
         return (
