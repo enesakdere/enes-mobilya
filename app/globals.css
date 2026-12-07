@@ -179,9 +179,9 @@ main:has(> #ana-sayfa)::after {
   position: absolute;
   z-index: 12;
   inset-block: 0;
-  width: clamp(4px, 1.2vw, 20px);
+  width: clamp(12px, 1.65vw, 28px);
   pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2220%22%20height%3D%22360%22%20viewBox%3D%220%200%2020%20360%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%200H2L11%2086L5%20137L18%20256L2%20360H0Z%22%20fill%3D%22%23201d19%22%2F%3E%3Cpath%20d%3D%22M2%200L11%2086L5%20137L18%20256L2%20360%22%20fill%3D%22none%22%20stroke%3D%22%23cba65d%22%20stroke-width%3D%221.5%22%20vector-effect%3D%22non-scaling-stroke%22%2F%3E%3C%2Fsvg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2220%22%20height%3D%22360%22%20viewBox%3D%220%200%2020%20360%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M0%200H7L13%2086L10%20137L18%20256L7%20360H0Z%22%20fill%3D%22%23201d19%22%2F%3E%3Cpath%20d%3D%22M7%200L13%2086L10%20137L18%20256L7%20360%20M2%200L8%2086L5%20137L13%20256L2%20360%22%20fill%3D%22none%22%20stroke%3D%22%23cba65d%22%20stroke-width%3D%221.5%22%20vector-effect%3D%22non-scaling-stroke%22%2F%3E%3C%2Fsvg%3E");
   background-size: 100% clamp(230px, 28vw, 420px);
   background-repeat: repeat-y;
 }
