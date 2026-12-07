@@ -1,9 +1,16 @@
 'use client'
 
 import { useState } from 'react'
+import { MapPin } from 'lucide-react'
 import { ProductCard } from '@/components/product-card'
 import { SectionHeading } from '@/components/section-heading'
-import { products } from '@/lib/site'
+import { products, site } from '@/lib/site'
+
+const directions = new URLSearchParams({
+  api: '1',
+  destination: `${site.name}, ${site.address}`,
+  destination_place_id: 'ChIJ6an796WF0BQRd19DVVbxwV0',
+})
 
 const filters = [
   { value: 'all', label: 'Tümü' },
@@ -41,6 +48,17 @@ export function ProductsSection() {
             <ProductCard key={product.id} product={product} />
           ))}
         </div>
+
+        <aside id="magaza" aria-label="Mağazamız" className="mt-8 flex scroll-mt-24 flex-col gap-3 rounded-xl border border-[#ad915a] bg-secondary/40 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p className="font-serif text-xl font-semibold">Kumaşı ve rengi mağazamızda görün</p>
+            <p className="mt-1 text-sm text-muted-foreground">Gaziosmanpaşa, Karatay / Konya</p>
+          </div>
+          <a href={`https://www.google.com/maps/dir/?${directions}`} target="_blank" rel="noopener noreferrer"
+            className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-md border border-[#cba65d] bg-[#191714] px-5 text-sm font-semibold text-[#ffe1a6] hover:bg-[#30291e]">
+            <MapPin size={17} aria-hidden="true" /> Yol tarifi al
+          </a>
+        </aside>
       </div>
     </section>
   )
