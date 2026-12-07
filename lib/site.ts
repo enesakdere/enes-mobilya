@@ -172,8 +172,8 @@ export type Deal = {
     description: 'İki krem kanepe ve iki gri berjerden oluşan dört parçalı takım.',
     oldPrice: 110000,
     price: 85000,
-    image: '/deals/krem-gri-1.webp',
-    gallery: ['/deals/krem-gri-1.webp', '/deals/krem-gri-2.webp', '/deals/krem-gri-3.webp', '/deals/krem-gri-4.webp'],
+    image: '/deals/krem-gri-2.webp',
+    gallery: ['/deals/krem-gri-2.webp', '/deals/krem-gri-1.webp', '/deals/krem-gri-3.webp', '/deals/krem-gri-4.webp'],
   },
   {
     id: 'firsat-koltuk-takimi',
