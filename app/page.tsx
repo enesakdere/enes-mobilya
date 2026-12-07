@@ -14,7 +14,7 @@ export default function HomePage() {
   return (
     <>
       <SiteHeader />
-      <main>
+      <main className="[&>section+section]:border-t-2 [&>section+section]:border-t-gold/70">
         <HeroSection />
 <BeforeAfterSection />
         <section id="yorumlar" aria-labelledby="yorum-baslik" className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
