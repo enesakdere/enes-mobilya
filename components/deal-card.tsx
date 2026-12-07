@@ -7,11 +7,15 @@ import { formatPrice, site, type Deal } from '@/lib/site'
 
 export function DealCard({ deal }: { deal: Deal }) {
   const [photo, setPhoto] = useState(0)
-  const gallery = deal.id === 'krem-gri-koltuk-takimi' ? deal.gallery : undefined
+  const gallery = deal.gallery?.length ? deal.gallery : [deal.image].filter(Boolean)
+  const multiple = gallery.length > 1
+  const isAres = deal.id === 'krem-gri-koltuk-takimi'
+  const anchor = isAres ? 'ares-koltuk-takimi' : deal.id
+  const titleId = anchor + '-gallery-title'
   const dialog = useRef<HTMLDialogElement>(null)
   const touch = useRef<{ x: number; y: number } | null>(null)
   function step(direction: number) {
-    if (gallery?.length) setPhoto(current => (current + direction + gallery.length) % gallery.length)
+    if (multiple) setPhoto(current => (current + direction + gallery.length) % gallery.length)
   }
   const message = `Merhaba, "${deal.name}" (${formatPrice(
     deal.price,
@@ -21,7 +25,7 @@ export function DealCard({ deal }: { deal: Deal }) {
   )}`
 
   return (
-    <article id={gallery ? "ares-koltuk-takimi" : undefined} className="scroll-mt-24 group flex flex-col overflow-hidden rounded-xl border border-border bg-card">
+    <article id={anchor} className="scroll-mt-24 group flex flex-col overflow-hidden rounded-xl border border-border bg-card">
       <div className="relative aspect-[4/3] overflow-hidden bg-secondary">
         <Image
           src={deal.gallery?.[photo] || deal.image || '/placeholder.svg'}
@@ -37,8 +41,8 @@ export function DealCard({ deal }: { deal: Deal }) {
           Fırsat
         </span>
 
-        {gallery?.length && (
-          <button type="button" aria-label="Ares fotoğraf galerisini aç" aria-haspopup="dialog"
+        {gallery.length > 0 && (
+          <button type="button" aria-label={`${deal.name} fotoğrafını büyüt`} aria-haspopup="dialog"
             onClick={() => dialog.current?.showModal()} className="absolute inset-0 flex items-end justify-end p-3">
             <span className="inline-flex items-center gap-2 rounded-full bg-black/75 px-3 py-2 text-xs font-semibold text-white">
               <Expand size={16} /> Büyüt
@@ -55,9 +59,9 @@ export function DealCard({ deal }: { deal: Deal }) {
         )}
       </div>
 
-      {deal.gallery && (
+      {multiple && (
         <div className="flex gap-2 px-5 pt-3">
-          {deal.gallery.map((src, index) => (
+          {gallery.map((src, index) => (
             <button key={src} type="button" onClick={() => setPhoto(index)}
               aria-label={`${deal.name}, fotoğraf ${index + 1}`} aria-pressed={photo === index}
               className="relative h-12 w-12 overflow-hidden rounded border-2 border-transparent aria-pressed:border-gold">
@@ -101,8 +105,8 @@ export function DealCard({ deal }: { deal: Deal }) {
           </a>
         )}
       </div>
-      {gallery && gallery.length > 0 && (
-        <dialog ref={dialog} aria-labelledby="ares-gallery-title"
+      {gallery.length > 0 && (
+        <dialog ref={dialog} aria-labelledby={titleId}
           onClick={event => { if (event.target === event.currentTarget) event.currentTarget.close() }}
           onKeyDown={event => {
             if (event.key === 'ArrowRight') step(1)
@@ -110,7 +114,7 @@ export function DealCard({ deal }: { deal: Deal }) {
           }}
           className="fixed inset-0 m-auto w-[min(94vw,760px)] max-h-[94dvh] overflow-auto rounded-2xl border border-[#a98a52] bg-[#191714] p-0 text-[#fff8ed] backdrop:bg-black/80">
           <div className="flex items-center justify-between px-4 py-2">
-            <h2 id="ares-gallery-title" className="font-serif text-xl">{deal.name}</h2>
+            <h2 id={titleId} className="font-serif text-xl">{deal.name}</h2>
             <button type="button" aria-label="Galeriyi kapat" onClick={() => dialog.current?.close()} className="grid size-11 place-items-center"><X size={22} /></button>
           </div>
           <div className="relative h-[min(62dvh,760px)] touch-pan-y bg-black"
@@ -124,12 +128,14 @@ export function DealCard({ deal }: { deal: Deal }) {
               if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1)
             }}>
             <Image src={gallery[photo]} alt={`${deal.name}, fotoğraf ${photo + 1}`} fill sizes="(max-width: 800px) 94vw, 760px" className="object-contain" />
+            {multiple && <>
             <button type="button" aria-label="Önceki fotoğraf" onClick={() => step(-1)} className="absolute left-2 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full bg-black/65 text-white"><ChevronLeft /></button>
             <button type="button" aria-label="Sonraki fotoğraf" onClick={() => step(1)} className="absolute right-2 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full bg-black/65 text-white"><ChevronRight /></button>
+            </>}
           </div>
           <div className="flex flex-wrap items-center justify-between gap-3 p-4">
-            <span aria-live="polite" className="text-sm tabular-nums">{photo + 1} / {gallery.length}</span>
-            {!deal.sold && <a href={waHref} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#e3bf78] px-4 text-sm font-semibold text-[#191714]"><MessageCircle size={16} /> Ares için WhatsApp’tan bilgi al</a>}
+            {multiple && <span aria-live="polite" className="text-sm tabular-nums">{photo + 1} / {gallery.length}</span>}
+            {!deal.sold && <a href={waHref} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#e3bf78] px-4 text-sm font-semibold text-[#191714]"><MessageCircle size={16} /> {isAres ? "Ares için WhatsApp’tan bilgi al" : "Bu takım için WhatsApp’tan bilgi al"}</a>}
           </div>
         </dialog>
       )}
