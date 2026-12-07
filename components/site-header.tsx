@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Instagram, Menu, ShoppingBag, X } from 'lucide-react'
+import { Menu, ShoppingBag, X } from 'lucide-react'
 import { useCart } from '@/lib/cart-context'
 import { site } from '@/lib/site'
 import { cn } from '@/lib/utils'
@@ -48,7 +48,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-1">
-          <a href="https://www.instagram.com/enesmobilya__/" target="_blank" rel="noopener noreferrer" aria-label="Enes Mobilya Instagram profili" className="inline-flex h-11 w-11 items-center justify-center rounded-md text-foreground hover:bg-secondary"><Instagram className="h-5 w-5" aria-hidden="true" /></a>
+          <a href="https://www.instagram.com/enesmobilya__/" target="_blank" rel="noopener noreferrer" aria-label="Enes Mobilya Instagram profili" className="inline-flex h-11 w-11 items-center justify-center rounded-md text-foreground hover:bg-secondary"><svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg></a>
           <button
             type="button"
             onClick={openCart}
