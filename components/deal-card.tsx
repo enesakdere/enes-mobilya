@@ -1,12 +1,18 @@
 'use client'
 
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import Image from 'next/image'
-import { MessageCircle } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Expand, MessageCircle, X } from 'lucide-react'
 import { formatPrice, site, type Deal } from '@/lib/site'
 
 export function DealCard({ deal }: { deal: Deal }) {
   const [photo, setPhoto] = useState(0)
+  const gallery = deal.id === 'krem-gri-koltuk-takimi' ? deal.gallery : undefined
+  const dialog = useRef<HTMLDialogElement>(null)
+  const touch = useRef<{ x: number; y: number } | null>(null)
+  function step(direction: number) {
+    if (gallery?.length) setPhoto(current => (current + direction + gallery.length) % gallery.length)
+  }
   const message = `Merhaba, "${deal.name}" (${formatPrice(
     deal.price,
   )}) fırsat ürünü hakkında bilgi almak istiyorum.`
@@ -15,7 +21,7 @@ export function DealCard({ deal }: { deal: Deal }) {
   )}`
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-xl border border-border bg-card">
+    <article id={gallery ? "ares-koltuk-takimi" : undefined} className="scroll-mt-24 group flex flex-col overflow-hidden rounded-xl border border-border bg-card">
       <div className="relative aspect-[4/3] overflow-hidden bg-secondary">
         <Image
           src={deal.gallery?.[photo] || deal.image || '/placeholder.svg'}
@@ -30,6 +36,15 @@ export function DealCard({ deal }: { deal: Deal }) {
         <span className="absolute left-3 top-3 rounded-full bg-gold px-3 py-1 text-xs font-bold uppercase tracking-wide text-gold-foreground">
           Fırsat
         </span>
+
+        {gallery?.length && (
+          <button type="button" aria-label="Ares fotoğraf galerisini aç" aria-haspopup="dialog"
+            onClick={() => dialog.current?.showModal()} className="absolute inset-0 flex items-end justify-end p-3">
+            <span className="inline-flex items-center gap-2 rounded-full bg-black/75 px-3 py-2 text-xs font-semibold text-white">
+              <Expand size={16} /> Büyüt
+            </span>
+          </button>
+        )}
 
         {deal.sold && (
           <div className="absolute inset-0 flex items-center justify-center bg-foreground/45">
@@ -86,6 +101,38 @@ export function DealCard({ deal }: { deal: Deal }) {
           </a>
         )}
       </div>
+      {gallery && gallery.length > 0 && (
+        <dialog ref={dialog} aria-labelledby="ares-gallery-title"
+          onClick={event => { if (event.target === event.currentTarget) event.currentTarget.close() }}
+          onKeyDown={event => {
+            if (event.key === 'ArrowRight') step(1)
+            if (event.key === 'ArrowLeft') step(-1)
+          }}
+          className="fixed inset-0 m-auto w-[min(94vw,760px)] max-h-[94dvh] overflow-auto rounded-2xl border border-[#a98a52] bg-[#191714] p-0 text-[#fff8ed] backdrop:bg-black/80">
+          <div className="flex items-center justify-between px-4 py-2">
+            <h2 id="ares-gallery-title" className="font-serif text-xl">{deal.name}</h2>
+            <button type="button" aria-label="Galeriyi kapat" onClick={() => dialog.current?.close()} className="grid size-11 place-items-center"><X size={22} /></button>
+          </div>
+          <div className="relative h-[min(62dvh,760px)] touch-pan-y bg-black"
+            onTouchStart={event => { touch.current = { x: event.touches[0].clientX, y: event.touches[0].clientY } }}
+            onTouchCancel={() => { touch.current = null }}
+            onTouchEnd={event => {
+              if (!touch.current) return
+              const dx = event.changedTouches[0].clientX - touch.current.x
+              const dy = event.changedTouches[0].clientY - touch.current.y
+              touch.current = null
+              if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1)
+            }}>
+            <Image src={gallery[photo]} alt={`${deal.name}, fotoğraf ${photo + 1}`} fill sizes="(max-width: 800px) 94vw, 760px" className="object-contain" />
+            <button type="button" aria-label="Önceki fotoğraf" onClick={() => step(-1)} className="absolute left-2 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full bg-black/65 text-white"><ChevronLeft /></button>
+            <button type="button" aria-label="Sonraki fotoğraf" onClick={() => step(1)} className="absolute right-2 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full bg-black/65 text-white"><ChevronRight /></button>
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-3 p-4">
+            <span aria-live="polite" className="text-sm tabular-nums">{photo + 1} / {gallery.length}</span>
+            {!deal.sold && <a href={waHref} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#e3bf78] px-4 text-sm font-semibold text-[#191714]"><MessageCircle size={16} /> Ares için WhatsApp’tan bilgi al</a>}
+          </div>
+        </dialog>
+      )}
     </article>
   )
 }
