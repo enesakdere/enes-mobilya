@@ -25,13 +25,14 @@ export function SiteHeader() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
         <a
           href="#ana-sayfa"
-          className="flex items-center"
+          className="inline-flex h-[58px] w-[94px] shrink-0 items-center justify-center rounded-md border border-[#b99752] bg-[#171512] shadow-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#a48241] sm:h-[60px] sm:w-[108px]"
+          style={{ backgroundImage: 'repeating-linear-gradient(120deg, #141311 0 6px, #22201c 6px 7px, #141311 7px 12px)' }}
           aria-label={`${site.name} ana sayfa`}
         >
           <img
             src="/enes-mobilya-logo.png"
             alt={`${site.name} logosu`}
-            className="h-11 w-auto sm:h-14"
+            className="h-[54px] w-auto object-contain sm:h-14"
           />
         </a>
 
