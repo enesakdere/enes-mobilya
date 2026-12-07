@@ -10,13 +10,24 @@ import { SiteFooter } from '@/components/site-footer'
 import { SiteHeader } from '@/components/site-header'
 import { WhatsappFloat } from '@/components/whatsapp-float'
 
+function SectionDivider() {
+  return (
+    <div aria-hidden="true" className="pointer-events-none relative h-4 overflow-hidden sm:h-7">
+      <div className="absolute inset-0 bg-[#cba65d]" style={{ clipPath: 'polygon(0 92%, 24% 42%, 38% 76%, 71% 0, 100% 92%, 100% 100%, 0 100%)' }}>
+        <div className="absolute inset-0 translate-y-[2px] bg-[#201d19]" style={{ clipPath: 'inherit' }} />
+      </div>
+    </div>
+  )
+}
+
 export default function HomePage() {
   return (
     <>
       <SiteHeader />
-      <main className="[&>section+section]:border-t-2 [&>section+section]:border-t-gold/70">
+      <main>
         <HeroSection />
-        <section aria-label="Enes Mobilya’da neler yapıyoruz?" className="border-y border-[#997b44] bg-[#191714] text-[#faf6ef]">
+        <SectionDivider />
+        <section aria-label="Enes Mobilya’da neler yapıyoruz?" className="bg-[#191714] text-[#faf6ef]">
           <dl className="mx-auto grid max-w-6xl gap-4 px-6 py-5 sm:grid-cols-3 sm:gap-6 sm:py-7">
             {[
               ['Koltuk döşeme', 'Koltuk, berjer ve sandalyelerin kumaşını değiştiriyor, çöken süngerleri yeniliyoruz.'],
@@ -30,7 +41,9 @@ export default function HomePage() {
             ))}
           </dl>
         </section>
+        <SectionDivider />
         <BeforeAfterSection />
+        <SectionDivider />
         <section id="yorumlar" aria-labelledby="yorum-baslik" className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
           <h2 id="yorum-baslik" className="text-center font-serif text-3xl font-bold">Müşterilerimiz ne diyor?</h2>
           <div className="mt-8 flex snap-x gap-4 overflow-x-auto pb-3 md:grid md:grid-cols-3">
@@ -50,10 +63,15 @@ export default function HomePage() {
             <a className="inline-block rounded-lg bg-primary px-5 py-3 font-semibold text-primary-foreground" href="https://maps.app.goo.gl/CLhTy8VDvHknbhVf7" target="_blank" rel="noopener noreferrer">Tüm yorumları Google’da gör</a>
           </div>
         </section>
-<ServicesSection />
-<ProductsSection />
-<DealsSection />
+        <SectionDivider />
+        <ServicesSection />
+        <SectionDivider />
+        <ProductsSection />
+        <SectionDivider />
+        <DealsSection />
+        <SectionDivider />
         <AboutSection />
+        <SectionDivider />
         <ContactSection />
       </main>
       <SiteFooter />
