@@ -89,6 +89,12 @@ export function DealCard({ deal }: { deal: Deal }) {
           </span>
         </div>
 
+        {!deal.sold && deal.oldPrice !== undefined && deal.oldPrice > deal.price && (
+          <p className="mt-1 text-sm font-semibold text-[#85651f]">
+            {(deal.oldPrice - deal.price).toLocaleString('tr-TR')} TL avantaj
+          </p>
+        )}
+
         {deal.sold ? (
           <span className="mt-4 inline-flex h-11 items-center justify-center rounded-md border border-border bg-secondary px-4 text-sm font-semibold text-muted-foreground">
             Satıldı
