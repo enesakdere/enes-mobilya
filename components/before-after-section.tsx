@@ -2,10 +2,21 @@
 
 import { useCallback, useRef, useState } from 'react'
 import Image from 'next/image'
-import { MoveHorizontal } from 'lucide-react'
+import { MessageCircle, MoveHorizontal } from 'lucide-react'
 import { SectionHeading } from '@/components/section-heading'
 
-function Comparison({ id }: { id?: number }) {
+import { site } from '@/lib/site'
+
+const examples = [
+  { id: 1, caption: 'Mavi kanepenin kollarını, sırtını ve oturumunu aynı gri kumaşla kapladık.' },
+  { id: 2, caption: 'Mor oturumlu berjeri bej kumaşla yenileyip kare desenli bir kırlentle tamamladık.' },
+  { id: 3, caption: 'Kanepenin düz sırtına düğme detaylı iki sırt minderi ekleyip döşemeyi açık griye çevirdik.' },
+  { id: 4, caption: 'Ahşap kollu tekli koltuğun kollarını da kaplayıp sırtına dikey dikişlerle yeni bir görünüm verdik.' },
+]
+
+const quoteMessage = 'Merhaba, sitenizdeki koltuk yenileme örneklerini gördüm. Kendi koltuğumun fotoğrafını göndersem fiyat verebilir misiniz?'
+
+function Comparison({ id, caption }: { id?: number; caption: string }) {
   const containerRef = useRef<HTMLDivElement>(null)
   const [position, setPosition] = useState(50)
   const draggingRef = useRef(false)
@@ -37,6 +48,7 @@ function Comparison({ id }: { id?: number }) {
   }
 
   return (
+    <figure>
           <div
             style={{ aspectRatio: id ? '1 / 1' : '16 / 10' }}
             ref={containerRef}
@@ -95,6 +107,8 @@ src={id ? `/before-after/${id}-studio-oncesi.webp` : "/before-after/oncesi.PNG"}
               </button>
             </div>
           </div>
+      <figcaption className="mt-3 text-sm leading-relaxed text-foreground/80">{caption}</figcaption>
+    </figure>
   )
 }
 
@@ -113,9 +127,16 @@ export function BeforeAfterSection() {
         />
 
         <div className="mx-auto mt-12 max-w-4xl">
-          <Comparison />
+          <Comparison caption="Mor ve çiçek desenli köşe takımını krem rengi döşeme ve aynı kumaştan bir pufla yeniledik." />
           <div className="mt-6 grid gap-6 sm:grid-cols-2">
-            {[1, 2, 3, 4].map(id => <Comparison key={id} id={id} />)}
+            {examples.map(example => <Comparison key={example.id} {...example} />)}
+          </div>
+          <div className="mt-8 text-center">
+            <a href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(quoteMessage)}`}
+              target="_blank" rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-[#e3bf78] bg-[#191714] px-5 py-3 text-sm font-semibold text-[#ffe1a6] hover:bg-[#30291e]">
+              <MessageCircle size={18} aria-hidden="true" /> Benim koltuğum için fiyat al
+            </a>
           </div>
         </div>
       </div>
