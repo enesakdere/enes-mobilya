@@ -28,7 +28,7 @@ export default function HomePage() {
         <HeroSection />
         <SectionDivider />
         <section aria-label="Enes Mobilya’da neler yapıyoruz?" className="bg-[#191714] text-[#faf6ef]">
-          <dl className="mx-auto grid max-w-6xl gap-4 px-6 py-5 sm:grid-cols-3 sm:gap-6 sm:py-7">
+          <dl className="mx-auto grid max-w-6xl gap-4 px-6 py-5 sm:grid-cols-2 lg:grid-cols-4 sm:gap-6 sm:py-7">
             {[
               ['Koltuk döşeme', 'Koltuk, berjer ve sandalyelerin kumaşını değiştiriyor, çöken süngerleri yeniliyoruz.'],
               ['Köşe takımına dönüşüm', 'Çekyat ve üçlü koltukları odanızın ölçüsüne uygun köşe takımına dönüştürüyoruz.'],
@@ -39,6 +39,10 @@ export default function HomePage() {
                 <dd className="mt-1 text-sm leading-relaxed">{description}</dd>
               </div>
             ))}
+            <div className="border-l border-[#a88a50] pl-4">
+              <dt className="font-serif text-lg font-semibold text-[#e7c789]">Instagram</dt>
+              <dd><a href="https://www.instagram.com/enesmobilya__/" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-sm underline underline-offset-4">@enesmobilya__</a></dd>
+            </div>
           </dl>
         </section>
         <SectionDivider />
