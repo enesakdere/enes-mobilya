@@ -1,17 +1,52 @@
+'use client'
+
+import { useEffect, useState } from 'react'
 import Image from 'next/image'
 import { Allura } from 'next/font/google'
-import { MessageCircle } from 'lucide-react'
-import { site } from '@/lib/site'
+import { MessageCircle, Pause, Play } from 'lucide-react'
+import { products, site } from '@/lib/site'
 
 const handwriting = Allura({ weight: '400', subsets: ['latin', 'latin-ext'], display: 'swap' })
 const whatsappHref = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
   'Merhaba, mobilya yenileme / fiyat bilgisi almak istiyorum.',
 )}`
 
+const sets = products.filter(product => product.id.endsWith('-takim'))
+
 export function HeroSection() {
+  const [active, setActive] = useState(0)
+  const [paused, setPaused] = useState(false)
+  const [ready, setReady] = useState<string[]>([])
+  const next = (active + 1) % (sets.length || 1)
+
+  useEffect(() => {
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const sync = () => setPaused(motion.matches)
+    sync()
+    motion.addEventListener('change', sync)
+    return () => motion.removeEventListener('change', sync)
+  }, [])
+
+  useEffect(() => {
+    if (paused || sets.length < 2 || !ready.includes(sets[next].id)) return
+    const timer = window.setTimeout(() => setActive(next), 5500)
+    return () => window.clearTimeout(timer)
+  }, [next, paused, ready])
+
   return (
     <section id="ana-sayfa" aria-labelledby="hero-title" className="relative isolate scroll-mt-16 overflow-hidden bg-[#201b18] text-center">
-      <Image src="/salon-kahverengi.webp" alt="" fill priority sizes="100vw" className="object-cover object-[center_58%]" />
+      {sets.map((product, index) => {
+        if (index !== active && index !== next && !ready.includes(product.id)) return null
+        const previous = (active + sets.length - 1) % sets.length
+        const position = index === active ? 'translate-x-0 opacity-100' :
+          index === previous ? '-translate-x-[5%] opacity-0' : 'translate-x-[5%] opacity-0'
+        return (
+          <div key={product.id} aria-hidden="true" className={`absolute inset-0 transition-[transform,opacity] duration-1000 ease-in-out motion-reduce:transition-none ${position}`}>
+            <Image src={product.image} alt="" fill priority={index === 0} loading={index === 0 ? undefined : 'eager'} sizes="100vw" className="object-cover object-center"
+              onLoad={() => setReady(ids => ids.includes(product.id) ? ids : [...ids, product.id])} />
+          </div>
+        )
+      })}
       <div aria-hidden="true" className="absolute inset-0 bg-black/45" />
       <div className="relative mx-auto flex min-h-[470px] max-w-4xl flex-col items-center justify-center px-5 py-12 sm:min-h-[540px]">
         <Image src="/enes-mobilya-logo.png" alt="Enes Mobilya" width={366} height={303} priority sizes="(min-width: 640px) 300px, 230px" className="h-auto w-[230px] drop-shadow-[0_3px_12px_rgba(0,0,0,0.85)] sm:w-[300px]" />
@@ -20,6 +55,13 @@ export function HeroSection() {
           <MessageCircle size={18} aria-hidden="true" /> WhatsApp’tan fiyat al
         </a>
       </div>
+      {sets.length > 1 && (
+        <button type="button" onClick={() => setPaused(value => !value)}
+          aria-label={paused ? 'Fotoğraf geçişlerini başlat' : 'Fotoğraf geçişlerini duraklat'}
+          className="absolute bottom-3 right-4 grid size-11 place-items-center rounded-full border border-white/40 bg-black/50 text-white hover:bg-black/70">
+          {paused ? <Play size={16} aria-hidden="true" /> : <Pause size={16} aria-hidden="true" />}
+        </button>
+      )}
     </section>
   )
 }
