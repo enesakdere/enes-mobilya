@@ -11,7 +11,17 @@ const whatsappHref = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(
   'Merhaba, mobilya yenileme / fiyat bilgisi almak istiyorum.',
 )}`
 
-const sets = products.filter(product => product.id.endsWith('-takim'))
+// Each strip spans the poster's full width between its printed header and footer.
+const heroFrames: Record<string, { width: number; height: number; top: number; bottom: number }> = {
+  'mira-takim': { width: 1536, height: 1024, top: 430, bottom: 865 },
+  'damla-takim': { width: 1536, height: 1024, top: 436, bottom: 1024 },
+  'atlantik-takim': { width: 1254, height: 1254, top: 505, bottom: 1254 },
+  'zenhart-takim': { width: 1536, height: 1024, top: 488, bottom: 840 },
+  'bohem-takim': { width: 1536, height: 1024, top: 315, bottom: 852 },
+  'porto-takim': { width: 1672, height: 941, top: 340, bottom: 704 },
+}
+
+const sets = products.filter(product => heroFrames[product.id])
 
 export function HeroSection() {
   const [active, setActive] = useState(0)
@@ -37,13 +47,21 @@ export function HeroSection() {
     <section id="ana-sayfa" aria-labelledby="hero-title" className="relative isolate scroll-mt-16 overflow-hidden bg-[#201b18] text-center">
       {sets.map((product, index) => {
         if (index !== active && index !== next && !ready.includes(product.id)) return null
-        const previous = (active + sets.length - 1) % sets.length
+        const frame = heroFrames[product.id]\n        const stripHeight = frame.bottom - frame.top\n        const previous = (active + sets.length - 1) % sets.length
         const position = index === active ? 'translate-x-0 opacity-100' :
           index === previous ? '-translate-x-[5%] opacity-0' : 'translate-x-[5%] opacity-0'
         return (
           <div key={product.id} aria-hidden="true" className={`absolute inset-0 transition-[transform,opacity] duration-1000 ease-in-out motion-reduce:transition-none ${position}`}>
-            <Image src={product.image} alt="" fill priority={index === 0} loading={index === 0 ? undefined : 'eager'} sizes="100vw" className="object-cover object-center"
-              onLoad={() => setReady(ids => ids.includes(product.id) ? ids : [...ids, product.id])} />
+            <div className="absolute inset-0 overflow-hidden" style={{ containerType: 'size' }}>
+              <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 overflow-hidden"
+                style={{ width: `max(100%, ${100 * frame.width / stripHeight}cqh)`, aspectRatio: `${frame.width} / ${stripHeight}` }}>
+                <Image src={product.image} alt="" width={frame.width} height={frame.height}
+                  priority={index === 0} loading={index === 0 ? undefined : 'eager'} sizes="100vw"
+                  className="absolute inset-x-0 top-0 h-auto w-full"
+                  style={{ transform: `translateY(-${100 * frame.top / frame.height}%)` }}
+                  onLoad={() => setReady(ids => ids.includes(product.id) ? ids : [...ids, product.id])} />
+              </div>
+            </div>
           </div>
         )
       })}
