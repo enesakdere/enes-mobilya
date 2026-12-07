@@ -2,14 +2,16 @@
 
 import { useState } from 'react'
 import Image from 'next/image'
-import { Check, Minus, Plus, ShoppingBag } from 'lucide-react'
+import { Check, MessageCircle, Minus, Plus, ShoppingBag } from 'lucide-react'
 import { useCart } from '@/lib/cart-context'
-import { formatPrice, type Product } from '@/lib/site'
+import { formatPrice, site, type Product } from '@/lib/site'
 
 export function ProductCard({ product }: { product: Product }) {
   const { addItem } = useCart()
   const [qty, setQty] = useState(1)
   const [added, setAdded] = useState(false)
+
+  const inquiry = `Merhaba, sitenizde ${product.name}’nı gördüm. Ölçüleri ve kumaş seçenekleri hakkında bilgi alabilir miyim?`
 
   function handleAdd() {
     addItem(product.id, qty)
@@ -41,6 +43,14 @@ export function ProductCard({ product }: { product: Product }) {
         <p className="mt-4 text-xl font-bold text-foreground">
           {formatPrice(product.price)}
         </p>
+
+        {product.id.endsWith('-takim') && (
+          <a href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(inquiry)}`}
+            target="_blank" rel="noopener noreferrer" aria-label={`${product.name} hakkında WhatsApp’tan bilgi al`}
+            className="inline-flex min-h-11 items-center gap-2 self-start rounded-sm text-sm font-semibold text-foreground underline decoration-gold underline-offset-4 hover:decoration-current">
+            <MessageCircle size={16} aria-hidden="true" /> Bu takımı sor
+          </a>
+        )}
 
         <div className="mt-4 flex items-center gap-3">
           <div className="flex items-center rounded-md border border-border">
