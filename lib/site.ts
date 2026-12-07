@@ -187,29 +187,20 @@ export type Deal = {
 
 export const services = [
   {
-    title: 'Mobilya Yenileme',
-    description:
-      'Eskiyen mobilyalarınızı sıfır görünümüne kavuşturuyor, ömrünü uzatıyoruz.',
+    title: 'Koltuk Yüzü ve Sünger Değişimi',
+    description: 'Takımınızın kumaşını değiştiriyor, isterseniz çöken oturum süngerlerini de yeniliyoruz.',
   },
   {
-    title: 'Koltuk Döşeme',
-    description:
-      'Kumaş seçiminden dikime kadar profesyonel koltuk döşeme hizmeti.',
+    title: 'Sandalye ve Berjer Döşeme',
+    description: 'Sandalyelerinizin ve berjerlerinizin oturumunu ve sırtını seçtiğiniz kumaşla kaplıyoruz.',
   },
   {
-    title: 'Sünger Değişimi',
-    description:
-      'Çöken süngerleri yenileyerek koltuklarınıza eski rahatlığını geri veriyoruz.',
+    title: 'Köşe Takımına Dönüşüm',
+    description: 'Çekyatlarınızı veya üçlü koltuklarınızı odanızın ölçüsüne uygun bir köşe takımına dönüştürüyoruz.',
   },
   {
-    title: 'Köşe Takımı Dönüşümü',
-    description:
-      'Köşe takımınızı isteğinize göre yeni forma ve ölçüye dönüştürüyoruz.',
-  },
-  {
-    title: 'Özel Ölçü İşleri',
-    description:
-      'Mekânınıza özel ölçülerde üretim ve döşeme çözümleri sunuyoruz.',
+    title: 'Özel Ölçü Sedir ve Köşe',
+    description: 'Balkon, mutfak ve salon için ölçüye göre sandıklı sedir ve köşe takımı üretiyoruz.',
   },
 ]
 
