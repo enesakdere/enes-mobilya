@@ -2,12 +2,25 @@
 
 import { useRef, useState } from 'react'
 import Image from 'next/image'
-import { Check, Expand, MessageCircle, Minus, Plus, ShoppingBag, X } from 'lucide-react'
+import { Check, ChevronLeft, ChevronRight, Expand, MessageCircle, Minus, Plus, ShoppingBag, X } from 'lucide-react'
 import { useCart } from '@/lib/cart-context'
-import { formatPrice, site, type Product } from '@/lib/site'
+import { formatPrice, products, site, type Product } from '@/lib/site'
 
 export function ProductCard({ product }: { product: Product }) {
   const photoDialog = useRef<HTMLDialogElement>(null)
+  const category = product.id.split('-').pop()
+  const gallery = products.filter(item => item.id.endsWith('-' + category))
+  const initialIndex = gallery.findIndex(item => item.id === product.id)
+  const [photoIndex, setPhotoIndex] = useState(initialIndex)
+  const photo = gallery[photoIndex] ?? product
+  const touchStart = useRef<{ x: number; y: number } | null>(null)
+
+  function stepPhoto(direction: number) {
+    if (gallery.length > 1) {
+      setPhotoIndex(index => (index + direction + gallery.length) % gallery.length)
+    }
+  }
+
   const { addItem } = useCart()
   const [qty, setQty] = useState(1)
   const [added, setAdded] = useState(false)
@@ -24,7 +37,7 @@ export function ProductCard({ product }: { product: Product }) {
   return (
     <article className="group flex flex-col overflow-hidden rounded-xl border border-border bg-card">
       <button type="button" aria-haspopup="dialog" aria-label={`${product.name} fotoğrafını büyüt`}
-        onClick={() => photoDialog.current?.showModal()}
+        onClick={() => { setPhotoIndex(initialIndex); photoDialog.current?.showModal() }}
         className="relative aspect-[4/3] w-full cursor-zoom-in overflow-hidden bg-secondary focus-visible:outline-offset-[-3px]">
         <Image
           src={product.image}
@@ -37,17 +50,44 @@ export function ProductCard({ product }: { product: Product }) {
           <Expand size={16} aria-hidden="true" /> Büyüt
         </span>
       </button>
-      <dialog ref={photoDialog} aria-label={product.name}
+      <dialog ref={photoDialog} aria-label={photo.name}
+        onKeyDown={event => {
+          if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+            event.preventDefault()
+            stepPhoto(event.key === 'ArrowLeft' ? -1 : 1)
+          }
+        }
         onClick={event => { if (event.target === event.currentTarget) event.currentTarget.close() }}
         className="fixed inset-0 m-auto w-[min(96vw,1050px)] max-h-[96dvh] overflow-auto rounded-xl border border-[#a98a52] bg-[#191714] p-0 text-[#fff8ed] backdrop:bg-black/80">
         <div className="flex items-center justify-between gap-3 px-4 py-2">
-          <span className="font-serif text-xl">{product.name}</span>
+          <span aria-live="polite" className="font-serif text-xl">{photo.name}</span>
           <button type="button" aria-label="Fotoğrafı kapat" onClick={() => photoDialog.current?.close()} className="grid size-11 place-items-center">
             <X size={22} aria-hidden="true" />
           </button>
         </div>
         <div className="relative h-[min(76dvh,800px)] bg-black">
-          <Image src={product.image} alt={product.name} fill sizes="(max-width: 1100px) 96vw, 1050px" className="object-contain" />
+          <div className="absolute inset-0" style={{ touchAction: 'pan-y pinch-zoom' }}
+            onTouchStart={event => {
+              const touch = event.touches[0]
+              touchStart.current = event.touches.length === 1 ? { x: touch.clientX, y: touch.clientY } : null
+            }}
+            onTouchCancel={() => { touchStart.current = null }}
+            onTouchEnd={event => {
+              const start = touchStart.current
+              touchStart.current = null
+              if (!start || event.touches.length) return
+              const touch = event.changedTouches[0]
+              const dx = touch.clientX - start.x
+              if (Math.abs(dx) >= 45 && Math.abs(dx) > Math.abs(touch.clientY - start.y)) {
+                stepPhoto(dx < 0 ? 1 : -1)
+              }
+            }}>
+            <Image src={photo.image} alt={photo.name} fill sizes="(max-width: 1100px) 96vw, 1050px" className="object-contain" />
+          </div>
+          {gallery.length > 1 && (<>
+            <button type="button" aria-label="Önceki model" onClick={() => stepPhoto(-1)} className="absolute left-2 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-gold bg-black/80 text-[#ffe1a6]"><ChevronLeft aria-hidden="true" /></button>
+            <button type="button" aria-label="Sonraki model" onClick={() => stepPhoto(1)} className="absolute right-2 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-gold bg-black/80 text-[#ffe1a6]"><ChevronRight aria-hidden="true" /></button>
+          </>)}
         </div>
       </dialog>
 
