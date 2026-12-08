@@ -1,12 +1,13 @@
 'use client'
 
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import Image from 'next/image'
-import { Check, MessageCircle, Minus, Plus, ShoppingBag } from 'lucide-react'
+import { Check, Expand, MessageCircle, Minus, Plus, ShoppingBag, X } from 'lucide-react'
 import { useCart } from '@/lib/cart-context'
 import { formatPrice, site, type Product } from '@/lib/site'
 
 export function ProductCard({ product }: { product: Product }) {
+  const photoDialog = useRef<HTMLDialogElement>(null)
   const { addItem } = useCart()
   const [qty, setQty] = useState(1)
   const [added, setAdded] = useState(false)
@@ -22,7 +23,9 @@ export function ProductCard({ product }: { product: Product }) {
 
   return (
     <article className="group flex flex-col overflow-hidden rounded-xl border border-border bg-card">
-      <div className="relative aspect-[4/3] overflow-hidden bg-secondary">
+      <button type="button" aria-haspopup="dialog" aria-label={`${product.name} fotoğrafını büyüt`}
+        onClick={() => photoDialog.current?.showModal()}
+        className="relative aspect-[4/3] w-full cursor-zoom-in overflow-hidden bg-secondary focus-visible:outline-offset-[-3px]">
         <Image
           src={product.image}
           alt={product.name}
@@ -30,7 +33,23 @@ export function ProductCard({ product }: { product: Product }) {
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           className="object-contain transition-transform duration-500 group-hover:scale-105"
         />
-      </div>
+        <span className="absolute bottom-3 right-3 inline-flex items-center gap-2 rounded-full bg-black/75 px-3 py-2 text-xs font-semibold text-white">
+          <Expand size={16} aria-hidden="true" /> Büyüt
+        </span>
+      </button>
+      <dialog ref={photoDialog} aria-label={product.name}
+        onClick={event => { if (event.target === event.currentTarget) event.currentTarget.close() }}
+        className="fixed inset-0 m-auto w-[min(96vw,1050px)] max-h-[96dvh] overflow-auto rounded-xl border border-[#a98a52] bg-[#191714] p-0 text-[#fff8ed] backdrop:bg-black/80">
+        <div className="flex items-center justify-between gap-3 px-4 py-2">
+          <span className="font-serif text-xl">{product.name}</span>
+          <button type="button" aria-label="Fotoğrafı kapat" onClick={() => photoDialog.current?.close()} className="grid size-11 place-items-center">
+            <X size={22} aria-hidden="true" />
+          </button>
+        </div>
+        <div className="relative h-[min(76dvh,800px)] bg-black">
+          <Image src={product.image} alt={product.name} fill sizes="(max-width: 1100px) 96vw, 1050px" className="object-contain" />
+        </div>
+      </dialog>
 
       <div className="flex flex-1 flex-col p-5">
         <h3 className="font-serif text-lg font-semibold text-card-foreground">
