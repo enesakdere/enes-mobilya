@@ -2,7 +2,7 @@
 
 import { useRef, useState } from 'react'
 import Image from 'next/image'
-import { ChevronLeft, ChevronRight, Expand, MessageCircle, X } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Expand, MessageCircle, Share2, X } from 'lucide-react'
 import { formatPrice, site, type Deal } from '@/lib/site'
 
 export function DealCard({ deal }: { deal: Deal }) {
@@ -11,6 +11,7 @@ export function DealCard({ deal }: { deal: Deal }) {
   const multiple = gallery.length > 1
   const isAres = deal.id === 'krem-gri-koltuk-takimi'
   const anchor = isAres ? 'ares-koltuk-takimi' : deal.id
+  const shareText = `${deal.name} · ${deal.price.toLocaleString('tr-TR')} TL\nhttps://www.enesmobilya.com.tr/#${anchor}`
   const titleId = anchor + '-gallery-title'
   const dialog = useRef<HTMLDialogElement>(null)
   const touch = useRef<{ x: number; y: number } | null>(null)
@@ -108,6 +109,13 @@ export function DealCard({ deal }: { deal: Deal }) {
           >
             <MessageCircle className="h-4 w-4" aria-hidden="true" />
             WhatsApp&apos;tan Sor
+          </a>
+        )}
+        {!deal.sold && (
+          <a href={`https://wa.me/?text=${encodeURIComponent(shareText)}`} target="_blank" rel="noopener noreferrer"
+            aria-label={`${deal.name} ürününü WhatsApp’ta paylaş`}
+            className="mt-1 inline-flex min-h-11 items-center justify-center gap-2 self-center rounded px-3 text-sm font-medium hover:underline">
+            <Share2 size={16} aria-hidden="true" /> Takımı paylaş
           </a>
         )}
       </div>
