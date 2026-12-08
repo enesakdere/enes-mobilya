@@ -56,7 +56,7 @@ export function ProductCard({ product }: { product: Product }) {
             event.preventDefault()
             stepPhoto(event.key === 'ArrowLeft' ? -1 : 1)
           }
-        }
+        }}
         onClick={event => { if (event.target === event.currentTarget) event.currentTarget.close() }}
         className="fixed inset-0 m-auto w-[min(96vw,1050px)] max-h-[96dvh] overflow-auto rounded-xl border border-[#a98a52] bg-[#191714] p-0 text-[#fff8ed] backdrop:bg-black/80">
         <div className="flex items-center justify-between gap-3 px-4 py-2">
