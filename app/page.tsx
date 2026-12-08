@@ -49,7 +49,15 @@ export default function HomePage() {
         <BeforeAfterSection />
         <SectionDivider />
         <section id="yorumlar" aria-labelledby="yorum-baslik" className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-          <h2 id="yorum-baslik" className="text-center font-serif text-3xl font-bold">Müşterilerimiz ne diyor?</h2>
+          <h2 id="yorum-baslik" className="flex items-center justify-center gap-3 text-center font-serif text-3xl font-bold">
+            <svg viewBox="0 0 48 48" className="size-9 shrink-0" aria-hidden="true">
+              <path fill="#4285F4" d="M43.61 24.46c0-1.36-.12-2.66-.35-3.92H24v7.42h11a9.4 9.4 0 0 1-4.08 6.17v5.12h6.61c3.87-3.56 6.08-8.8 6.08-14.79z" />
+              <path fill="#34A853" d="M24 44c5.51 0 10.14-1.82 13.53-4.95l-6.61-5.12c-1.83 1.23-4.18 1.97-6.92 1.97-5.32 0-9.83-3.59-11.45-8.42H5.73v5.29A20.44 20.44 0 0 0 24 44z" />
+              <path fill="#FBBC05" d="M12.55 27.48a12 12 0 0 1 0-7.56v-5.29H5.73a20 20 0 0 0 0 18.14l6.82-5.29z" />
+              <path fill="#EA4335" d="M24 11.5c3 0 5.67 1.03 7.8 3.05l5.85-5.85C34.11 5.4 29.51 3.4 24 3.4c-7.96 0-14.84 4.56-18.27 11.23l6.82 5.29C14.17 15.09 18.68 11.5 24 11.5z" />
+            </svg>
+            <span>Müşterilerimiz ne diyor?<span className="sr-only"> Google yorumları</span></span>
+          </h2>
           <div className="mt-8 flex snap-x gap-4 overflow-x-auto pb-3 md:grid md:grid-cols-3">
             {[
               ['Burak furkan Bağcı', 'Söz verdikleri tarihte eksiksiz ve sorunsuz bir şekilde teslimat yapıldı.'],
