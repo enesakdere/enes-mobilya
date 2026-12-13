@@ -1,3 +1,4 @@
+import { CreditCard } from 'lucide-react'
 import { AboutSection } from '@/components/about-section'
 import { BeforeAfterSection } from '@/components/before-after-section'
 import { CartDrawer } from '@/components/cart-drawer'
@@ -44,6 +45,7 @@ export default function HomePage() {
               <dd><a href="https://www.instagram.com/enesmobilya__/" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-sm underline underline-offset-4">@enesmobilya__</a></dd>
             </div>
           </dl>
+          <p className="flex items-center justify-center gap-2 border-t border-[#a88a50]/40 px-4 py-3 text-center text-sm font-semibold text-[#e7c789]"><CreditCard size={18} aria-hidden="true" className="shrink-0 text-gold" /> Tüm ürünlerde kredi kartına taksit imkânı</p>
         </section>
         <SectionDivider />
         <BeforeAfterSection />

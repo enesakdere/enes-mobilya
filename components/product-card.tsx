@@ -1,5 +1,6 @@
 'use client'
 
+import { CreditCard } from 'lucide-react'
 import { useRef, useState } from 'react'
 import Image from 'next/image'
 import { Check, ChevronLeft, ChevronRight, Expand, MessageCircle, Minus, Plus, ShoppingBag, X } from 'lucide-react'
@@ -102,6 +103,7 @@ export function ProductCard({ product }: { product: Product }) {
         <p className="mt-4 text-xl font-bold text-foreground">
           {formatPrice(product.price)}
         </p>
+        <p className="mt-1 flex items-center gap-2 text-sm"><CreditCard size={18} aria-hidden="true" className="shrink-0 text-gold" /> Kredi kartına taksit imkânı</p>
 
         {product.id.endsWith('-takim') && (
           <a href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent(inquiry)}`}

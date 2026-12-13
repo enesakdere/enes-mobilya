@@ -1,5 +1,6 @@
 'use client'
 
+import { CreditCard } from 'lucide-react'
 import { useRef, useState } from 'react'
 import Image from 'next/image'
 import { ChevronLeft, ChevronRight, Expand, MessageCircle, Share2, X } from 'lucide-react'
@@ -89,6 +90,7 @@ export function DealCard({ deal }: { deal: Deal }) {
             {formatPrice(deal.price)}
           </span>
         </div>
+        {!deal.sold && (<p className="mt-1 flex items-center gap-2 text-sm"><CreditCard size={18} aria-hidden="true" className="shrink-0 text-gold" /> Kredi kartına taksit imkânı</p>)}
 
         {!deal.sold && deal.oldPrice !== undefined && deal.oldPrice > deal.price && (
           <p className="mt-1 text-sm font-semibold text-[#85651f]">
