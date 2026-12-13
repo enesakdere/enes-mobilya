@@ -167,6 +167,20 @@ export type Deal = {
   
   export const deals: Deal[] = [
   {
+    id: 'bordo-pudra-kapitone',
+    name: 'Bordo ve Pudra Kapitone Koltuk Takımı',
+    description: 'Az kullanılmış, çok temiz iki kanepe ve iki berjerle salonunuzu bordo ve pudranın şık uyumuyla yenileyin.',
+    oldPrice: 95000,
+    price: 40000,
+    image: '/deals/bordo-pudra-1.webp',
+    gallery: [
+      '/deals/bordo-pudra-1.webp',
+      '/deals/bordo-pudra-2.webp',
+      '/deals/bordo-pudra-3.webp',
+      '/deals/bordo-pudra-4.webp',
+    ],
+  },
+  {
     id: 'krem-gri-koltuk-takimi',
     name: 'Ares Koltuk Takımı',
     description: 'İki krem kanepe ve iki gri berjerden oluşan dört parçalı takım.',
