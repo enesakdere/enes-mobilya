@@ -77,11 +77,74 @@ export function KoseSection() {
             </a>
           </div>
         </div>
+        <CornerModels />
         <dialog ref={modal} aria-label="Köşe takımı fotoğrafları" className="fixed inset-0 m-auto max-w-none rounded-xl bg-transparent backdrop:bg-black/85"
           onClick={e => { if (e.target === e.currentTarget) modal.current?.close() }}>
           {gallery(true)}
         </dialog>
       </div>
     </section>
+  )
+}
+
+const models = [
+  'Altın ayaklı gri U köşe takımı',
+  'Pudra tonlarında banklı köşe takımı',
+  'Krem fitilli yeşil köşe takımı',
+  'Ahşap detaylı bej L köşe',
+  'Puflu krem köşe takımı',
+  'İki tonlu gri L köşe',
+  'Ahşap kol detaylı açık bej köşe',
+  'Düğmeli sırt minderli köşe takımı',
+  'Berjerli, yuvarlak uçlu köşe takımı',
+].map((title, index) => ({ title, image: '/kose/model-' + String(index + 1).padStart(2, '0') + '.webp' }))
+
+function CornerModels() {
+  const viewer = useRef<HTMLDialogElement>(null)
+  const [current, setCurrent] = useState(0)
+  const model = models[current]
+  const step = (offset: number) => setCurrent(i => (i + offset + models.length) % models.length)
+  const price = (title: string) => (
+    <a className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold hover:underline"
+      target="_blank" rel="noopener noreferrer"
+      href={'https://wa.me/' + site.whatsapp + '?text=' + encodeURIComponent('Merhaba, sitenizdeki “' + title + '” modeli için kendi ölçülerime göre fiyat alabilir miyim?')}>
+      <MessageCircle size={17} /> Fiyat sor
+    </a>
+  )
+  return (
+    <div id="kose-modelleri" className="mt-12 scroll-mt-24 border-t border-border pt-8" onKeyDown={e => e.stopPropagation()}>
+      <h3 className="font-serif text-2xl font-semibold">Diğer köşe takımlarımız</h3>
+      <p className="mt-2 text-sm text-foreground/75">Modellerimizi farklı ev ortamlarında göstermek için görselleri dijital olarak düzenledik.</p>
+      <div className="mt-6 grid gap-x-5 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
+        {models.map(({ title, image }, i) => (
+          <article key={image} className="flex flex-col items-start">
+            <button type="button" className="relative aspect-[4/3] w-full overflow-hidden rounded-xl"
+              aria-label={title + ' fotoğrafını büyüt'} onClick={() => { setCurrent(i); viewer.current?.showModal() }}>
+              <Image src={image} alt={title} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 320px"
+                className={i === 8 ? 'object-cover object-[50%_62%]' : 'object-cover'} />
+              <span className="absolute bottom-3 right-3 rounded-full bg-black/65 p-2 text-white"><Maximize2 size={16} /></span>
+            </button>
+            <h4 className="mb-auto mt-3 font-serif text-lg font-semibold">{title}</h4>
+            {price(title)}
+          </article>
+        ))}
+      </div>
+      <dialog ref={viewer} aria-label="Köşe modelleri" className="fixed inset-0 m-auto w-[94vw] max-w-4xl rounded-xl bg-background text-foreground backdrop:bg-black/85"
+        onClick={e => { if (e.target === e.currentTarget) viewer.current?.close() }}
+        onKeyDown={e => {
+          if (e.key === 'ArrowLeft') step(-1)
+          if (e.key === 'ArrowRight') step(1)
+        }}>
+        <div className="relative h-[min(65dvh,70vw)] bg-black">
+          <Image fill src={model.image} alt={model.title} sizes="94vw" className="object-contain" />
+          <button type="button" aria-label="Kapat" onClick={() => viewer.current?.close()} className="absolute right-2 top-2 rounded-full bg-black/70 p-3 text-white"><X size={20} /></button>
+        </div>
+        <div className="flex items-center justify-between gap-2 p-3">
+          <button type="button" aria-label="Önceki model" className="p-3" onClick={() => step(-1)}><ChevronLeft /></button>
+          <div className="text-center"><p aria-live="polite" className="font-serif font-semibold">{model.title}</p>{price(model.title)}</div>
+          <button type="button" aria-label="Sonraki model" className="p-3" onClick={() => step(1)}><ChevronRight /></button>
+        </div>
+      </dialog>
+    </div>
   )
 }
