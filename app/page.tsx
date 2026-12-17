@@ -1,5 +1,6 @@
 import { CreditCard } from 'lucide-react'
 import { AboutSection } from '@/components/about-section'
+import { SedirSection } from '@/components/sedir-section'
 import { BeforeAfterSection } from '@/components/before-after-section'
 import { CartDrawer } from '@/components/cart-drawer'
 import { ContactSection } from '@/components/contact-section'
@@ -49,6 +50,8 @@ export default function HomePage() {
         </section>
         <SectionDivider />
         <BeforeAfterSection />
+        <SectionDivider />
+        <SedirSection />
         <SectionDivider />
         <section id="yorumlar" aria-labelledby="yorum-baslik" className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
           <h2 id="yorum-baslik" className="flex items-center justify-center gap-3 text-center font-serif text-3xl font-bold">
