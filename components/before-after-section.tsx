@@ -60,9 +60,8 @@ function Comparison({ id, caption }: { id?: number; caption: string }) {
           >
             {/* After (base layer) */}
             <Image
-              src={id ? `/before-after/${id}-studio-sonrasi.webp` : "/before-after/sonrasi.PNG"}
+              src={id ? `/before-after/${id}-studio-sonrasi.webp${id === 5 ? '?v=2' : ''}` : "/before-after/sonrasi.PNG"}
               alt={id === 5 ? 'Krem kumaşla yenilenen düz sırtlı üçlü koltuk' : 'Yenileme sonrası tazelenmiş koltuk'}
-              style={id === 5 ? { objectPosition: '50% 57%' } : undefined}
               fill
               sizes="(max-width: 1024px) 100vw, 896px"
               className="object-cover"
@@ -77,9 +76,8 @@ function Comparison({ id, caption }: { id?: number; caption: string }) {
               style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}
             >
               <Image
-src={id ? `/before-after/${id}-studio-oncesi.webp` : "/before-after/oncesi.PNG"}
+src={id ? `/before-after/${id}-studio-oncesi.webp${id === 5 ? '?v=2' : ''}` : "/before-after/oncesi.PNG"}
                 alt={id === 5 ? 'Oturma kumaşı yırtılmış gri kapitoneli üçlü koltuk' : 'Yenileme öncesi eskimiş koltuk'}
-                style={id === 5 ? { objectPosition: '50% 49%', transform: 'translateX(-0.55%) scale(1.067, 1.105)' } : undefined}
                 fill
                 sizes="(max-width: 1024px) 100vw, 896px"
                 className="object-cover"
