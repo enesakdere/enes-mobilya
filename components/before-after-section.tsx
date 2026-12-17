@@ -50,7 +50,7 @@ function Comparison({ id, caption }: { id?: number; caption: string }) {
   return (
     <figure>
           <div
-            style={{ aspectRatio: id ? '1 / 1' : '16 / 10' }}
+            style={{ aspectRatio: id && id !== 5 ? '1 / 1' : '16 / 10' }}
             ref={containerRef}
             onPointerDown={onPointerDown}
             onPointerMove={onPointerMove}
@@ -61,7 +61,8 @@ function Comparison({ id, caption }: { id?: number; caption: string }) {
             {/* After (base layer) */}
             <Image
               src={id ? `/before-after/${id}-studio-sonrasi.webp` : "/before-after/sonrasi.PNG"}
-              alt="Yenileme sonrası tazelenmiş koltuk"
+              alt={id === 5 ? 'Krem kumaşla yenilenen düz sırtlı üçlü koltuk' : 'Yenileme sonrası tazelenmiş koltuk'}
+              style={id === 5 ? { objectPosition: '50% 57%' } : undefined}
               fill
               sizes="(max-width: 1024px) 100vw, 896px"
               className="object-cover"
@@ -77,7 +78,8 @@ function Comparison({ id, caption }: { id?: number; caption: string }) {
             >
               <Image
 src={id ? `/before-after/${id}-studio-oncesi.webp` : "/before-after/oncesi.PNG"}
-                alt="Yenileme öncesi eskimiş koltuk"
+                alt={id === 5 ? 'Oturma kumaşı yırtılmış gri kapitoneli üçlü koltuk' : 'Yenileme öncesi eskimiş koltuk'}
+                style={id === 5 ? { objectPosition: '50% 49%', transform: 'translateX(-0.55%) scale(1.067, 1.105)' } : undefined}
                 fill
                 sizes="(max-width: 1024px) 100vw, 896px"
                 className="object-cover"
@@ -128,6 +130,9 @@ export function BeforeAfterSection() {
 
         <div className="mx-auto mt-12 max-w-4xl">
           <Comparison caption="Mor ve çiçek desenli köşe takımını krem rengi döşeme ve aynı kumaştan bir pufla yeniledik." />
+          <div className="mt-6">
+            <Comparison id={5} caption="Klasikten moderne. Üçlü koltuğun sırt ve kollarındaki düğmeli kapitoneyi kaldırdık. Koltuğu krem rengi kumaşla kaplayıp oturma yüzeyini tek parça hâlinde döşedik." />
+          </div>
           <div className="mt-6 grid gap-6 sm:grid-cols-2">
             {examples.map(example => <Comparison key={example.id} {...example} />)}
           </div>
