@@ -16,7 +16,7 @@ const examples = [
 
 const quoteMessage = 'Merhaba, sitenizdeki koltuk yenileme örneklerini gördüm. Kendi koltuğumun fotoğrafını göndersem fiyat verebilir misiniz?'
 
-function Comparison({ id, caption }: { id?: number; caption: string }) {
+function Comparison({ id, caption, chair = false }: { id?: number; caption: string; chair?: boolean }) {
   const containerRef = useRef<HTMLDivElement>(null)
   const [position, setPosition] = useState(50)
   const draggingRef = useRef(false)
@@ -50,7 +50,7 @@ function Comparison({ id, caption }: { id?: number; caption: string }) {
   return (
     <figure>
           <div
-            style={{ aspectRatio: id && id !== 5 ? '1 / 1' : '16 / 10' }}
+            style={{ aspectRatio: chair ? '3 / 4' : id && id !== 5 ? '1 / 1' : '16 / 10' }}
             ref={containerRef}
             onPointerDown={onPointerDown}
             onPointerMove={onPointerMove}
@@ -60,8 +60,8 @@ function Comparison({ id, caption }: { id?: number; caption: string }) {
           >
             {/* After (base layer) */}
             <Image
-              src={id ? `/before-after/${id}-studio-sonrasi.webp${id === 5 ? '?v=2' : ''}` : "/before-after/sonrasi.PNG"}
-              alt={id === 5 ? 'Krem kumaşla yenilenen düz sırtlı üçlü koltuk' : 'Yenileme sonrası tazelenmiş koltuk'}
+              src={chair ? "/before-after/sandalye-tek.webp" : id ? `/before-after/${id}-studio-sonrasi.webp${id === 5 ? '?v=2' : ''}` : "/before-after/sonrasi.PNG"}
+              alt={chair ? 'Bej kumaş döşemeli sandalye' : id === 5 ? 'Krem kumaşla yenilenen düz sırtlı üçlü koltuk' : 'Yenileme sonrası tazelenmiş koltuk'}
               fill
               sizes="(max-width: 1024px) 100vw, 896px"
               className="object-cover"
@@ -76,8 +76,8 @@ function Comparison({ id, caption }: { id?: number; caption: string }) {
               style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}
             >
               <Image
-src={id ? `/before-after/${id}-studio-oncesi.webp${id === 5 ? '?v=2' : ''}` : "/before-after/oncesi.PNG"}
-                alt={id === 5 ? 'Oturma kumaşı yırtılmış gri kapitoneli üçlü koltuk' : 'Yenileme öncesi eskimiş koltuk'}
+src={chair ? "/before-after/sandalye-temsili.webp" : id ? `/before-after/${id}-studio-oncesi.webp${id === 5 ? '?v=2' : ''}` : "/before-after/oncesi.PNG"}
+                alt={chair ? 'Mor döşemesi yıpranmış sandalye' : id === 5 ? 'Oturma kumaşı yırtılmış gri kapitoneli üçlü koltuk' : 'Yenileme öncesi eskimiş koltuk'}
                 fill
                 sizes="(max-width: 1024px) 100vw, 896px"
                 className="object-cover"
@@ -145,15 +145,8 @@ export function BeforeAfterSection() {
         </div>
         <section aria-labelledby="sandalye-baslik" className="mx-auto mt-14 max-w-4xl border-t border-border pt-10">
           <h3 id="sandalye-baslik" className="mb-5 text-2xl font-semibold">Sandalyeler</h3>
-          <div className="grid grid-cols-2 gap-3 sm:gap-6">
-            <figure>
-              <Image src="/before-after/sandalye-temsili.webp" alt="Mor döşemeli sandalyede temsili yıpranma" width={820} height={1093} sizes="(max-width: 900px) 45vw, 436px" className="w-full rounded-xl" />
-              <figcaption className="mt-2 text-sm">Öncesi (temsili görsel)</figcaption>
-            </figure>
-            <figure>
-              <Image src="/before-after/sandalye-yeni.webp" alt="Bej kumaşla yenilenen altı ahşap ayaklı sandalye" width={820} height={1093} sizes="(max-width: 900px) 45vw, 436px" className="w-full rounded-xl" />
-              <figcaption className="mt-2 text-sm">Sonrası · Bej kumaşla yenilenen altı sandalye</figcaption>
-            </figure>
+          <div className="mx-auto max-w-md">
+            <Comparison chair caption="Temsili sandalye yenilemesi. Mor döşemeden bej kumaşa geçişi görmek için kaydırın." />
           </div>
         </section>
       </div>
