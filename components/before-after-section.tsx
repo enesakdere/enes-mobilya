@@ -122,11 +122,12 @@ export function BeforeAfterSection() {
         <SectionHeading
           eyebrow="Öncesi / Sonrası"
           title="Değişimi Kendiniz Görün"
-          description="Ayırıcıyı sürükleyerek eskiyen bir koltuğun yenileme sonrası nasıl bambaşka bir hale geldiğini keşfedin."
+          description="Koltuk ve sandalye döşeme çalışmalarımızı inceleyin."
           align="center"
         />
 
         <div className="mx-auto mt-12 max-w-4xl">
+          <h3 className="mb-5 text-2xl font-semibold">Koltuk Takımları</h3>
           <Comparison caption="Mor ve çiçek desenli köşe takımını krem rengi döşeme ve aynı kumaştan bir pufla yeniledik." />
           <div className="mt-6">
             <Comparison id={5} caption="Klasikten moderne. Üçlü koltuğun sırt ve kollarındaki düğmeli kapitoneyi kaldırdık. Koltuğu krem rengi kumaşla kaplayıp oturma yüzeyini tek parça hâlinde döşedik." />
@@ -142,6 +143,19 @@ export function BeforeAfterSection() {
             </a>
           </div>
         </div>
+        <section aria-labelledby="sandalye-baslik" className="mx-auto mt-14 max-w-4xl border-t border-border pt-10">
+          <h3 id="sandalye-baslik" className="mb-5 text-2xl font-semibold">Sandalyeler</h3>
+          <div className="grid grid-cols-2 gap-3 sm:gap-6">
+            <figure>
+              <Image src="/before-after/sandalye-temsili.webp" alt="Mor döşemeli sandalyede temsili yıpranma" width={820} height={1093} sizes="(max-width: 900px) 45vw, 436px" className="w-full rounded-xl" />
+              <figcaption className="mt-2 text-sm">Öncesi (temsili görsel)</figcaption>
+            </figure>
+            <figure>
+              <Image src="/before-after/sandalye-yeni.webp" alt="Bej kumaşla yenilenen altı ahşap ayaklı sandalye" width={820} height={1093} sizes="(max-width: 900px) 45vw, 436px" className="w-full rounded-xl" />
+              <figcaption className="mt-2 text-sm">Sonrası · Bej kumaşla yenilenen altı sandalye</figcaption>
+            </figure>
+          </div>
+        </section>
       </div>
     </section>
   )
