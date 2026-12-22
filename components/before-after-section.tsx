@@ -16,7 +16,18 @@ const examples = [
 
 const quoteMessage = 'Merhaba, sitenizdeki koltuk yenileme örneklerini gördüm. Kendi koltuğumun fotoğrafını göndersem fiyat verebilir misiniz?'
 
-function Comparison({ id, caption, chair = false }: { id?: number; caption: string; chair?: boolean }) {
+const chairModels = [
+  { slug: 'dikisli', name: 'Dikişli sırtlı sandalye', before: 'kiremit', after: 'krem' },
+  { slug: 'yuvarlak', name: 'Yuvarlak sırtlı sandalye', before: 'zeytin yeşili', after: 'bej' },
+  { slug: 'yuksek', name: 'Yüksek sırtlı sandalye', before: 'bordo', after: 'gri' },
+]
+
+function Comparison({ id, caption, chair = false, model }: {
+  id?: number
+  caption: string
+  chair?: boolean
+  model?: (typeof chairModels)[number]
+}) {
   const containerRef = useRef<HTMLDivElement>(null)
   const [position, setPosition] = useState(50)
   const draggingRef = useRef(false)
@@ -50,7 +61,7 @@ function Comparison({ id, caption, chair = false }: { id?: number; caption: stri
   return (
     <figure>
           <div
-            style={{ aspectRatio: chair ? '3 / 4' : id && id !== 5 ? '1 / 1' : '16 / 10' }}
+            style={{ aspectRatio: model ? '1 / 1' : chair ? '3 / 4' : id && id !== 5 ? '1 / 1' : '16 / 10' }}
             ref={containerRef}
             onPointerDown={onPointerDown}
             onPointerMove={onPointerMove}
@@ -60,8 +71,8 @@ function Comparison({ id, caption, chair = false }: { id?: number; caption: stri
           >
             {/* After (base layer) */}
             <Image
-              src={chair ? "/before-after/sandalye-tek.webp" : id ? `/before-after/${id}-studio-sonrasi.webp${id === 5 ? '?v=2' : ''}` : "/before-after/sonrasi.PNG"}
-              alt={chair ? 'Bej kumaş döşemeli sandalye' : id === 5 ? 'Krem kumaşla yenilenen düz sırtlı üçlü koltuk' : 'Yenileme sonrası tazelenmiş koltuk'}
+              src={model ? `/before-after/sandalye-${model.slug}-sonrasi.webp` : chair ? "/before-after/sandalye-tek.webp" : id ? `/before-after/${id}-studio-sonrasi.webp${id === 5 ? '?v=2' : ''}` : "/before-after/sonrasi.PNG"}
+              alt={model ? `${model.name}, ${model.after} kumaş` : chair ? 'Bej kumaş döşemeli sandalye' : id === 5 ? 'Krem kumaşla yenilenen düz sırtlı üçlü koltuk' : 'Yenileme sonrası tazelenmiş koltuk'}
               fill
               sizes="(max-width: 1024px) 100vw, 896px"
               className="object-cover"
@@ -76,14 +87,14 @@ function Comparison({ id, caption, chair = false }: { id?: number; caption: stri
               style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}
             >
               <Image
-src={chair ? "/before-after/sandalye-temsili.webp" : id ? `/before-after/${id}-studio-oncesi.webp${id === 5 ? '?v=2' : ''}` : "/before-after/oncesi.PNG"}
-                alt={chair ? 'Mor döşemesi yıpranmış sandalye' : id === 5 ? 'Oturma kumaşı yırtılmış gri kapitoneli üçlü koltuk' : 'Yenileme öncesi eskimiş koltuk'}
+src={model ? `/before-after/sandalye-${model.slug}-oncesi.webp` : chair ? "/before-after/sandalye-temsili.webp" : id ? `/before-after/${id}-studio-oncesi.webp${id === 5 ? '?v=2' : ''}` : "/before-after/oncesi.PNG"}
+                alt={model ? `${model.name}, temsili yıpranmış ${model.before} kumaş` : chair ? 'Mor döşemesi yıpranmış sandalye' : id === 5 ? 'Oturma kumaşı yırtılmış gri kapitoneli üçlü koltuk' : 'Yenileme öncesi eskimiş koltuk'}
                 fill
                 sizes="(max-width: 1024px) 100vw, 896px"
                 className="object-cover"
               />
               <span className="absolute left-4 top-4 rounded-full bg-foreground px-3 py-1 text-xs font-semibold text-background">
-                Öncesi
+                {model ? 'Temsili öncesi' : 'Öncesi'}
               </span>
             </div>
 
@@ -145,8 +156,11 @@ export function BeforeAfterSection() {
         </div>
         <section aria-labelledby="sandalye-baslik" className="mx-auto mt-14 max-w-4xl border-t border-border pt-10">
           <h3 id="sandalye-baslik" className="mb-5 text-2xl font-semibold">Sandalyeler</h3>
-          <div className="mx-auto max-w-md">
+          <div className="grid gap-6 sm:grid-cols-2">
             <Comparison chair caption="Temsili sandalye yenilemesi. Mor döşemeden bej kumaşa geçişi görmek için kaydırın." />
+            {chairModels.map(model => (
+              <Comparison key={model.slug} model={model} caption={model.name} />
+            ))}
           </div>
         </section>
       </div>
